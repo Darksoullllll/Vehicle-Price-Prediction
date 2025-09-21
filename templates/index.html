@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Price Predictor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-4xl">
+        <h1 class="text-3xl font-bold text-center text-gray-800 mb-6">Vehicle Price Predictor</h1>
+        
+        <form action="{{ url_for('predict') }}" method="post" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- Input Fields -->
+            <div>
+                <label for="make" class="block text-sm font-medium text-gray-700">Make</label>
+                <input type="text" name="make" id="make" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" value="Volkswagen">
+            </div>
+
+            <div>
+                <label for="model" class="block text-sm font-medium text-gray-700">Model</label>
+                <input type="text" name="model" id="model" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" value="Jetta">
+            </div>
+
+            <div>
+                <label for="year" class="block text-sm font-medium text-gray-700">Year</label>
+                <input type="number" name="year" id="year" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" value="2016">
+            </div>
+
+            <div>
+                <label for="mileage" class="block text-sm font-medium text-gray-700">Mileage</label>
+                <input type="number" name="mileage" id="mileage" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" value="183903">
+            </div>
+            
+            <div>
+                <label for="engine_hp" class="block text-sm font-medium text-gray-700">Engine HP</label>
+                <input type="number" name="engine_hp" id="engine_hp" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" value="173">
+            </div>
+
+            <div>
+                <label for="transmission" class="block text-sm font-medium text-gray-700">Transmission</label>
+                <select name="transmission" id="transmission" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                    <option value="Manual">Manual</option>
+                    <option value="Automatic">Automatic</option>
+                </select>
+            </div>
+            
+            <div>
+                <label for="fuel_type" class="block text-sm font-medium text-gray-700">Fuel Type</label>
+                <select name="fuel_type" id="fuel_type" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                    <option value="Gasoline">Gasoline</option>
+                    <option value="Electric">Electric</option>
+                    <option value="Diesel">Diesel</option>
+                </select>
+            </div>
+            
+            <div>
+                <label for="body_type" class="block text-sm font-medium text-gray-700">Body Type</label>
+                <select name="body_type" id="body_type" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                    <option value="Sedan">Sedan</option>
+                    <option value="SUV">SUV</option>
+                    <option value="Pickup Truck">Pickup Truck</option>
+                    <option value="Hatchback">Hatchback</option>
+                    <option value="Minivan">Minivan</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="owner_count" class="block text-sm font-medium text-gray-700">Owner Count</label>
+                <input type="number" name="owner_count" id="owner_count" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" value="5">
+            </div>
+
+            <div>
+                <label for="accident_history" class="block text-sm font-medium text-gray-700">Accident History</label>
+                 <select name="accident_history" id="accident_history" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                    <option value="Unknown">Unknown</option>
+                    <option value="Minor">Minor</option>
+                    <option value="Major">Major</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="condition" class="block text-sm font-medium text-gray-700">Condition</label>
+                <select name="condition" id="condition" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                    <option value="Excellent">Excellent</option>
+                    <option value="Good">Good</option>
+                </select>
+            </div>
+            
+            <div>
+                <label for="vehicle_age" class="block text-sm font-medium text-gray-700">Vehicle Age (Years)</label>
+                <input type="number" name="vehicle_age" id="vehicle_age" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" value="9">
+            </div>
+            
+            <div class="lg:col-span-3">
+                <label for="mileage_per_year" class="block text-sm font-medium text-gray-700">Mileage Per Year</label>
+                <input type="number" step="0.01" name="mileage_per_year" id="mileage_per_year" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" value="20433.67">
+            </div>
+
+            <!-- Submit Button -->
+            <div class="md:col-span-2 lg:col-span-3 text-center">
+                <button type="submit" class="w-full md:w-1/2 mt-4 inline-flex justify-center py-3 px-6 border border-transparent shadow-sm text-base font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    Predict Price
+                </button>
+            </div>
+        </form>
+
+        <!-- Prediction Result -->
+        {% if prediction_text %}
+        <div class="mt-8 text-center">
+            <p class="text-2xl font-semibold text-gray-900 bg-gray-50 p-4 rounded-lg">{{ prediction_text }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
